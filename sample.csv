@@ -1,0 +1,13 @@
+deal,amount,outcome
+d01,3000,won
+d02,4500,lost
+d03,2000,won
+d04,5000,won
+d05,10000,won
+d06,19999,lost
+d07,15000,lost
+d08,20000,won
+d09,25000,won
+d10,49999,lost
+d11,50000,won
+d12,120000,lost

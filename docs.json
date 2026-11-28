@@ -1,0 +1,10 @@
+{
+  "name": "dealsizedistribution",
+  "description": "Elixir library and Mix task: deals, win rate and share of won revenue per deal size band, plus the median won deal size.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

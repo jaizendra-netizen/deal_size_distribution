@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dealsizedistribution | OneGTMLab</title>
+<meta name="description" content="Elixir library and Mix task: deals, win rate and share of won revenue per deal size band, plus the median won deal size.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1>deal_size_distribution</h1>
+<p>Elixir library and Mix task. Give it a CSV of closed deals (name, amount, won or lost) and it groups them into size bands and prints, for each band, the number of deals, the number won, the win rate and that band's share of all won revenue, followed by the median won deal size.</p>
+<p>Bands come from the edges you pass with --bands (default 5000,20000,50000), which gives: under 5,000; 5,000 to 19,999; 20,000 to 49,999; 50,000 and over. A deal whose amount equals an edge goes in the band that starts at that edge. Win rate is won deals divided by all deals in the band. Share of won revenue is the band's won amount divided by the total won amount. Non-numeric or negative amounts stop the run with an error naming the line.</p>
+<p>Part of the <a href="https://www.onegtmlab.dev">OneGTMLab</a> free GTM tools. Background on the idea: <a href="https://www.onegtmlab.dev/glossary/ideal-customer-profile">ideal customer profile</a>.</p>
+<h2>Install</h2>
+<pre class="notranslate"><code class="notranslate">{:deal_size_distribution, "~&gt; 1.0"}   # in mix.exs deps
+</code></pre>
+<h2>Use</h2>
+<p>CSV columns: deal, amount, outcome (won or lost). Optional: --bands 5000,20000,50000 (band edges, strictly ascending).</p>
+<pre class="notranslate"><code class="notranslate">$ mix deal.size_distribution sample.csv
+band                 deals  won  win rate  won revenue share
+under 5,000              3    2     66.7%               4.3%
+5,000 to 19,999          4    2     50.0%              13.0%
+20,000 to 49,999         3    2     66.7%              39.1%
+50,000 and over          2    1     50.0%              43.5%
+
+median won deal size: 10,000
+</code></pre>
+<h2>Test</h2>
+<pre class="notranslate"><code class="notranslate">mix test
+</code></pre>
+<p>Offline, no network calls, no dependencies beyond the language runtime. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/deal_size_distribution">github.com/jaizendra-netizen/deal_size_distribution</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
